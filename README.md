@@ -8,6 +8,10 @@ A custom dark WordPress theme for Jason Lamb sites.
 - Git Updater website: https://git-updater.com/
 - Changelog: `CHANGELOG.md`
 
+## Update artwork
+
+The root `assets/` folder contains `icon-128x128.png` and `icon-256x256.png` for Git Updater update notices and the View details window. The `screenshot.png` file remains the WordPress Themes screen preview.
+
 ## Design direction
 
 This theme is intended to feel like Jason rather than a generic WordPress theme.
