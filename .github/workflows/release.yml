@@ -1,0 +1,52 @@
+name: Build and publish theme release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag matches theme version
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          theme_version="$(sed -n 's/^ *\* Version: *\([^ ]*\).*$/\1/p' style.css | head -n 1)"
+          if [[ -z "$theme_version" || "$tag_version" != "$theme_version" ]]; then
+            echo "Tag ($GITHUB_REF_NAME) and style.css version ($theme_version) must match."
+            exit 1
+          fi
+
+      - name: Build clean install ZIP
+        shell: bash
+        run: |
+          git archive --format=zip --prefix=jl-wp-theme-dark/ "${GITHUB_REF_NAME}" -o jl-wp-theme-dark.zip
+          unzip -l jl-wp-theme-dark.zip
+          unzip -Z1 jl-wp-theme-dark.zip | grep -q '^jl-wp-theme-dark/style.css$'
+          if unzip -Z1 jl-wp-theme-dark.zip | grep -Eq '(^|/)\.'; then
+            echo 'The install ZIP contains hidden or development files.'
+            exit 1
+          fi
+          if unzip -Z1 jl-wp-theme-dark.zip | grep -Eq '(^|/)(test\.txt|AGENTS\.md|CLAUDE\.md)$'; then
+            echo 'The install ZIP contains development-only files.'
+            exit 1
+          fi
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "JL WP Theme Dark ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            jl-wp-theme-dark.zip

@@ -136,24 +136,25 @@ wp-content/themes/jl-wp-theme-dark
 
 ## Recommended GitHub workflow
 
-1. Make changes locally.
-2. Bump the `Version:` value in `style.css`.
-3. Update `CHANGELOG.md`.
-4. Update this README if behavior or install steps changed.
-5. Commit and push:
+After the release workflow is merged into `main`, publish theme updates this way:
 
-```bash
+1. Make and review changes locally.
+2. Bump the `Version:` value in `style.css` and update `CHANGELOG.md`.
+3. Update this README if behavior or install steps changed.
+4. Run relevant checks, commit, and push the changes to `main`.
+5. Create and push a matching version tag. For example, after preparing version `1.0.13` in PowerShell:
+
+```powershell
 git add .
-git commit -m "Update JL WP Theme Dark theme"
+git commit -m "Prepare theme version 1.0.13"
 git push
+git tag v1.0.13
+git push origin v1.0.13
 ```
 
-6. Optionally tag the release:
+Pushing a `v*` tag starts **Actions -> Build and publish theme release**. It checks that the tag matches the `style.css` version, builds `jl-wp-theme-dark.zip` with the required `jl-wp-theme-dark/style.css` path, and publishes a GitHub Release with generated notes and that ZIP attached. The theme ZIP excludes repository and development files. If the version check or packaging fails, no release is published. Do not reuse a published version number.
 
-```bash
-git tag v1.0.8
-git push origin v1.0.8
-```
+Review the release page and test the ZIP on the local WordPress site before production. JL WP Updater requires a stable release with the exact asset name `jl-wp-theme-dark.zip`.
 
 ## Updating in WordPress admin
 
