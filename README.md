@@ -1,6 +1,6 @@
-# JL WP Theme Dark
+# JL Theme
 
-A custom dark WordPress theme for Jason Lamb sites.
+A custom WordPress theme for Jason Lamb sites. Dark is the default. Choose Light under Appearance → Customize → Colors → Color palette. To add another palette, register its key in `jl_theme_palettes()` and override the shared CSS variables for that key in `style.css`.
 
 - Website: https://jasonlamb.me
 - GitHub repository for this theme: https://github.com/jasrasr/jl-wp-theme-dark

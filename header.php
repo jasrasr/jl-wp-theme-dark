@@ -3,7 +3,7 @@
  * Header template.
  */
 ?><!doctype html>
-<html <?php language_attributes(); ?>>
+<html <?php language_attributes(); ?> data-jl-palette="<?php echo esc_attr(jl_theme_sanitize_palette(get_theme_mod('jl_color_palette', 'dark'))); ?>">
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
