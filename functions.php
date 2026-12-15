@@ -87,3 +87,28 @@ function jl_dark_lab_remove_version_from_assets($src) {
 }
 add_filter('style_loader_src', 'jl_dark_lab_remove_version_from_assets', 9999);
 add_filter('script_loader_src', 'jl_dark_lab_remove_version_from_assets', 9999);
+
+function jl_theme_palettes() {
+    return [
+        'dark'  => __('Dark', 'jl-wp-theme-dark'),
+        'light' => __('Light', 'jl-wp-theme-dark'),
+    ];
+}
+
+function jl_theme_sanitize_palette($value) {
+    return is_string($value) && isset(jl_theme_palettes()[$value]) ? $value : 'dark';
+}
+
+function jl_theme_customize_palette($customizer) {
+    $customizer->add_setting('jl_color_palette', [
+        'default'           => 'dark',
+        'sanitize_callback' => 'jl_theme_sanitize_palette',
+    ]);
+    $customizer->add_control('jl_color_palette', [
+        'label'   => __('Color palette', 'jl-wp-theme-dark'),
+        'section' => 'colors',
+        'type'    => 'select',
+        'choices' => jl_theme_palettes(),
+    ]);
+}
+add_action('customize_register', 'jl_theme_customize_palette');
