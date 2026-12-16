@@ -112,3 +112,5 @@ function jl_theme_customize_palette($customizer) {
     ]);
 }
 add_action('customize_register', 'jl_theme_customize_palette');
+
+require_once get_template_directory() . '/inc/customization.php';
