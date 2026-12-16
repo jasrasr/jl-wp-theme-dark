@@ -10,15 +10,15 @@
         </div>
 
         <?php if (!is_customize_preview()) : ?>
-            <label hidden id="jl-palette-control">
-                <?php esc_html_e('Appearance', 'jl-wp-theme-dark'); ?>
+            <div hidden id="jl-palette-control">
+                <label for="jl-visitor-palette"><?php esc_html_e('Appearance', 'jl-wp-theme-dark'); ?></label>
                 <select id="jl-visitor-palette">
                     <option value="site"><?php esc_html_e('Site default', 'jl-wp-theme-dark'); ?></option>
                     <?php foreach (jl_theme_palettes() as $key => $label) : ?>
                         <option value="<?php echo esc_attr($key); ?>"><?php echo esc_html($label); ?></option>
                     <?php endforeach; ?>
                 </select>
-            </label>
+            </div>
         <?php endif; ?>
 
         <nav aria-label="<?php esc_attr_e('Footer menu', 'jl-wp-theme-dark'); ?>">
