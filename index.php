@@ -13,13 +13,13 @@ $is_home_view = is_home() || is_front_page();
         <div class="jl-container">
             <div class="jl-identity-grid">
                 <div class="jl-hero-card">
-                    <p class="jl-kicker">Jason Lamb .ME</p>
-                    <h1>Helping people with technology, one useful rabbit hole at a time.</h1>
+                    <p class="jl-kicker"><?php echo esc_html(jl_theme_copy('hero_label')); ?></p>
+                    <h1><?php echo esc_html(jl_theme_copy('hero_title')); ?></h1>
                     <p><?php bloginfo('description'); ?></p>
-                    <p class="jl-hero-subline">PowerShell notes, GitHub-backed projects, WordPress experiments, AI tinkering, and practical tech help without the corporate fog machine.</p>
+                    <p class="jl-hero-subline"><?php echo esc_html(jl_theme_copy('hero_intro')); ?></p>
 
                     <div class="jl-human-note">
-                        I like useful tech, weird little projects, readable scripts, and the occasional Comic Sans crime scene.
+                        <?php echo esc_html(jl_theme_copy('personal_note')); ?>
                     </div>
 
                     <div class="jl-interest-cloud" aria-label="<?php esc_attr_e('Jason interest tags', 'jl-wp-theme-dark'); ?>">
@@ -69,7 +69,7 @@ $is_home_view = is_home() || is_front_page();
 
     <main class="jl-main">
         <div class="jl-container">
-            <div class="jl-section-heading"><h2>Latest Notes</h2><p>Recent posts from the lab. Less “corporate thought leadership,” more “here is the thing that worked.”</p></div>
+            <div class="jl-section-heading"><h2><?php echo esc_html(jl_theme_copy('feed_title')); ?></h2><p><?php echo esc_html(jl_theme_copy('feed_intro')); ?></p></div>
 
             <div class="jl-home-bottom">
                 <section class="jl-home-feed">

@@ -7,6 +7,10 @@
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php if (!is_customize_preview()) : ?>
+        <?php // Apply the browser preference before WordPress outputs the theme stylesheets. ?>
+        <script src="<?php echo esc_url(get_template_directory_uri() . '/assets/js/visitor-palette.js'); ?>"></script>
+    <?php endif; ?>
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

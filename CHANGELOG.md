@@ -8,6 +8,11 @@ All notable changes to this project should be documented in this file.
 
 - Optional follow-up: explicitly test Git Updater auto-update behavior only if theme auto-updates will be used. To complete this, enable theme auto-updates, publish a future version bump, and confirm WordPress updates the theme without manually clicking update. If manual Git Updater updates are acceptable, remove this item.
 
+## [1.1.1] - 2026-12-15
+
+- Let visitors choose a light, dark, or site-default palette and retain their preference.
+- Add WordPress Customizer controls for individual theme components.
+
 ## [1.0.12] - 2026-10-08
 
 - Tightened vertical spacing between the Categories and Tags groups, their labels, and linked terms; reduced chip padding and inter-chip gaps on single posts.
