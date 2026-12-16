@@ -47,6 +47,13 @@ jobs:
             exit 1
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            latest=$(bash .github/scripts/theme-release-guard.sh latest)
+            if [[ -n "$latest" && "$latest" != "$tag" && "$(printf '%s\n%s\n' "$latest" "$tag" | sort -V | tail -n 1)" != "$tag" ]]; then
+              echo "::error file=style.css::Version $header_version is behind $latest. Bump Version in style.css."
+              exit 1
+            fi
+          fi
           if git show-ref --verify --quiet "refs/tags/$tag"; then
             if gh release view "$tag" >/dev/null 2>&1; then
               if [[ "$(bash .github/scripts/theme-release-guard.sh compare "$tag" HEAD)" != same ]]; then
@@ -59,13 +66,6 @@ jobs:
             fi
             if [[ "$(git rev-list -n 1 "$tag")" != "$(git rev-parse HEAD)" ]]; then
               echo "Existing unpublished tag points to another commit; refusing to move it."
-              exit 1
-            fi
-          fi
-          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
-            latest=$(bash .github/scripts/theme-release-guard.sh latest)
-            if [[ -n "$latest" && "$latest" != "$tag" && "$(printf '%s\n%s\n' "$latest" "$tag" | sort -V | tail -n 1)" != "$tag" ]]; then
-              echo "::error file=style.css::Version $header_version is behind $latest. Bump Version in style.css."
               exit 1
             fi
           fi
