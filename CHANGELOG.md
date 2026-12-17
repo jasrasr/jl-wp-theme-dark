@@ -4,6 +4,10 @@ All notable changes to this project should be documented in this file.
 
 ## [Unreleased]
 
+- Add Original and Compact homepage layouts in the Customizer. Compact uses a smaller intro and shows Latest Notes before the topic cards.
+- Let site owners edit each homepage topic card’s title, description, and optional destination URL.
+- Preserve versioned WordPress asset URLs in the admin and Customizer so the editor can load matching scripts after updates.
+
 - Add 128-pixel and 256-pixel theme icons inspired by the site's blue J and red L logo.
 
 - Optional follow-up: explicitly test Git Updater auto-update behavior only if theme auto-updates will be used. To complete this, enable theme auto-updates, publish a future version bump, and confirm WordPress updates the theme without manually clicking update. If manual Git Updater updates are acceptable, remove this item.

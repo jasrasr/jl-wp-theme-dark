@@ -7,7 +7,7 @@
  * GitHub Theme URI: https://github.com/jasrasr/jl-wp-theme-dark
  * Update URI: https://github.com/jasrasr/jl-wp-theme-dark
  * Description: A custom WordPress theme with dark and light palettes for Jason Lamb .ME. Built for posts, excerpts, categories, tags, and personal tech writing.
- * Version: 1.1.2
+ * Version: 1.2.0
  * Requires at least: 6.0
  * Tested up to: 6.5
  * Requires PHP: 7.4
@@ -300,6 +300,34 @@ img {
     color: var(--jl-body-copy);
 }
 
+.jl-hero.jl-hero--compact {
+    padding: clamp(12px, 2.5vw, 34px) 0 0;
+}
+
+.jl-hero--compact .jl-identity-grid {
+    align-items: center;
+    margin-top: 0;
+}
+
+.jl-hero--compact .jl-hero-card {
+    padding: clamp(14px, 2.6vw, 32px);
+}
+
+.jl-hero.jl-hero--compact h1 {
+    font-size: clamp(1.5rem, 4.8vw, 3.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
+}
+
+.jl-hero--compact .jl-hero-card p {
+    margin: 8px 0 0;
+}
+
+.jl-hero--compact .jl-hero-card .jl-kicker {
+    margin: 0 0 7px;
+}
+
 .jl-human-note {
     margin-top: 18px;
     max-width: 760px;
@@ -440,6 +468,7 @@ img {
     min-height: 164px;
     position: relative;
     overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 .jl-lane-card::after {
@@ -481,6 +510,24 @@ img {
 .jl-lane-card h2 {
     margin: 0 0 8px;
     font-size: 1.15rem;
+}
+
+.jl-lane-card h2 a {
+    color: var(--jl-accent-2);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+
+.jl-lane-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.jl-lane-card h2 a:hover::after,
+.jl-lane-card h2 a:focus-visible::after {
+    box-shadow: inset 0 0 0 2px var(--jl-accent-2);
 }
 
 .jl-lane-card p {
@@ -775,6 +822,15 @@ img {
     color: var(--jl-muted);
     margin: 0;
     max-width: 520px;
+}
+
+.jl-main--compact .jl-section-heading {
+    margin-top: clamp(14px, 2.2vw, 28px);
+}
+
+.jl-main--compact .jl-lane-card p,
+.jl-main--compact .jl-personality-card {
+    display: block;
 }
 
 .jl-home-bottom {

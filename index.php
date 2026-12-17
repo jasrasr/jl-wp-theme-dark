@@ -9,7 +9,8 @@ $is_home_view = is_home() || is_front_page();
 ?>
 
 <?php if ($is_home_view) : ?>
-    <section class="jl-hero">
+    <?php $compact_home = 'compact' === jl_theme_sanitize_home_layout(get_theme_mod('jl_home_layout', 'original')); ?>
+    <section class="jl-hero<?php echo $compact_home ? ' jl-hero--compact' : ''; ?>">
         <div class="jl-container">
             <div class="jl-identity-grid">
                 <div class="jl-hero-card">
@@ -18,56 +19,25 @@ $is_home_view = is_home() || is_front_page();
                     <p><?php bloginfo('description'); ?></p>
                     <p class="jl-hero-subline"><?php echo esc_html(jl_theme_copy('hero_intro')); ?></p>
 
-                    <div class="jl-human-note">
-                        <?php echo esc_html(jl_theme_copy('personal_note')); ?>
-                    </div>
-
-                    <div class="jl-interest-cloud" aria-label="<?php esc_attr_e('Jason interest tags', 'jl-wp-theme-dark'); ?>">
-                        <span>#HelpingPeople</span>
-                        <span>#PowerShell</span>
-                        <span>#GitHub</span>
-                        <span>#AIProjects</span>
-                        <span>#WordPress</span>
-                        <span>#FunBuilds</span>
-                    </div>
-
-                    <div class="jl-terminal-strip">
-                        <span>&gt;</span> <code>Help-PeopleWithTech -Tools PowerShell,GitHub,AI,WordPress -Verbose</code>
-                    </div>
+                    <?php if (!$compact_home) : ?>
+                        <?php get_template_part('template-parts/home-personal-note'); ?>
+                    <?php endif; ?>
                 </div>
 
-                <aside class="jl-command-panel">
-                    <h2>Command Center</h2>
+                <?php if ($compact_home) : ?>
                     <?php get_search_form(); ?>
-
-                    <div class="jl-status-grid">
-                        <div class="jl-status-row"><span>Primary mission</span><span>Help people</span></div>
-                        <div class="jl-status-row"><span>Favorite shell</span><span>PowerShell</span></div>
-                        <div class="jl-status-row"><span>Project storage</span><span>GitHub</span></div>
-                        <div class="jl-status-row"><span>Lab mode</span><span>AI + web toys</span></div>
-                    </div>
-                </aside>
+                <?php else : ?>
+                    <?php get_template_part('template-parts/home-command-center', null, ['show_search' => true]); ?>
+                <?php endif; ?>
             </div>
 
-            <div class="jl-lane-grid" aria-label="<?php esc_attr_e('Content lanes', 'jl-wp-theme-dark'); ?>">
-                <section class="jl-lane-card feature-help"><div class="jl-lane-icon">?</div><h2>Helping Humans</h2><p>Plain-English tech help, practical fixes, and notes written for actual people.</p></section>
-                <section class="jl-lane-card feature-powershell"><div class="jl-lane-icon">PS</div><h2>PowerShell</h2><p>Scripts, admin shortcuts, automation patterns, and command-line sanity.</p></section>
-                <section class="jl-lane-card feature-github"><div class="jl-lane-icon">GH</div><h2>GitHub Builds</h2><p>Repo-backed tools, project writeups, changelogs, and deployment notes.</p></section>
-                <section class="jl-lane-card feature-ai"><div class="jl-lane-icon">AI</div><h2>Fun AI Projects</h2><p>Useful AI experiments, writing tools, automations, and digital tinkering.</p></section>
-            </div>
-
-            <section class="jl-personality-card">
-                <h2>What this site is supposed to feel like</h2>
-                <div class="jl-personality-grid">
-                    <div class="jl-personality-item"><strong>Helpful</strong><span>Technology explained like someone actually wants you to succeed.</span></div>
-                    <div class="jl-personality-item"><strong>Technical</strong><span>PowerShell, GitHub, WordPress, and experiments with enough detail to be useful.</span></div>
-                    <div class="jl-personality-item"><strong>Personal</strong><span>A little typewriter, a little terminal, and just enough Comic Sans to annoy the design police.</span></div>
-                </div>
-            </section>
+            <?php if (!$compact_home) : ?>
+                <?php get_template_part('template-parts/home-topics'); ?>
+            <?php endif; ?>
         </div>
     </section>
 
-    <main class="jl-main">
+    <main class="jl-main<?php echo $compact_home ? ' jl-main--compact' : ''; ?>">
         <div class="jl-container">
             <div class="jl-section-heading"><h2><?php echo esc_html(jl_theme_copy('feed_title')); ?></h2><p><?php echo esc_html(jl_theme_copy('feed_intro')); ?></p></div>
 
@@ -106,6 +76,16 @@ $is_home_view = is_home() || is_front_page();
                     <p>&gt; Blog engine: WordPress<br />&gt; Public vibe: Jason<br />&gt; Generic theme smell: reduced</p>
                 </aside>
             </div>
+
+            <?php if ($compact_home) : ?>
+                <?php get_template_part('template-parts/home-topics'); ?>
+                <div class="jl-identity-grid">
+                    <div class="jl-hero-card">
+                        <?php get_template_part('template-parts/home-personal-note'); ?>
+                    </div>
+                    <?php get_template_part('template-parts/home-command-center'); ?>
+                </div>
+            <?php endif; ?>
         </div>
     </main>
 <?php else : ?>

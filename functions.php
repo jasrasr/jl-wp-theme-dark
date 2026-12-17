@@ -30,6 +30,12 @@ function jl_dark_lab_assets() {
     wp_enqueue_style('jl-wp-theme-dark-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
     wp_enqueue_style('jl-wp-theme-dark-mobile-polish', get_template_directory_uri() . '/assets/css/mobile-polish.css', ['jl-wp-theme-dark-style'], '1.0.9');
     wp_enqueue_script('jl-wp-theme-dark-script', get_template_directory_uri() . '/assets/js/theme.js', [], wp_get_theme()->get('Version'), true);
+
+    // Keep WordPress's cache-busting URLs in the editor, login, and Customizer.
+    if (!is_customize_preview()) {
+        add_filter('style_loader_src', 'jl_dark_lab_remove_version_from_assets', 9999);
+        add_filter('script_loader_src', 'jl_dark_lab_remove_version_from_assets', 9999);
+    }
 }
 add_action('wp_enqueue_scripts', 'jl_dark_lab_assets');
 
@@ -85,8 +91,6 @@ function jl_dark_lab_remove_version_from_assets($src) {
 
     return $src;
 }
-add_filter('style_loader_src', 'jl_dark_lab_remove_version_from_assets', 9999);
-add_filter('script_loader_src', 'jl_dark_lab_remove_version_from_assets', 9999);
 
 function jl_theme_palettes() {
     return [

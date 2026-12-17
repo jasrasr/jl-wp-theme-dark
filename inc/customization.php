@@ -1,5 +1,92 @@
 <?php
-/** Theme-owned copy and scoped typography settings. */
+/** Theme-owned homepage, copy, and scoped typography settings. */
+
+function jl_theme_home_layouts() {
+    return [
+        'original' => __('Original', 'jl-wp-theme-dark'),
+        'compact' => __('Compact', 'jl-wp-theme-dark'),
+    ];
+}
+
+function jl_theme_sanitize_home_layout($value) {
+    return is_string($value) && isset(jl_theme_home_layouts()[$value]) ? $value : 'original';
+}
+
+function jl_theme_topic_cards() {
+    return [
+        'help' => [
+            'icon' => '?',
+            'title' => __('Helping Humans', 'jl-wp-theme-dark'),
+            'description' => __('Plain-English tech help, practical fixes, and notes written for actual people.', 'jl-wp-theme-dark'),
+        ],
+        'powershell' => [
+            'icon' => 'PS',
+            'title' => __('PowerShell', 'jl-wp-theme-dark'),
+            'description' => __('Scripts, admin shortcuts, automation patterns, and command-line sanity.', 'jl-wp-theme-dark'),
+        ],
+        'github' => [
+            'icon' => 'GH',
+            'title' => __('GitHub Builds', 'jl-wp-theme-dark'),
+            'description' => __('Repo-backed tools, project writeups, changelogs, and deployment notes.', 'jl-wp-theme-dark'),
+        ],
+        'ai' => [
+            'icon' => 'AI',
+            'title' => __('Fun AI Projects', 'jl-wp-theme-dark'),
+            'description' => __('Useful AI experiments, writing tools, automations, and digital tinkering.', 'jl-wp-theme-dark'),
+        ],
+    ];
+}
+
+function jl_theme_register_homepage_controls($manager) {
+    $manager->add_section('jl_homepage', ['title' => __('Homepage', 'jl-wp-theme-dark')]);
+    $manager->add_setting('jl_home_layout', [
+        'default' => 'original',
+        'sanitize_callback' => 'jl_theme_sanitize_home_layout',
+    ]);
+    $manager->add_control('jl_home_layout', [
+        'section' => 'jl_homepage',
+        'type' => 'select',
+        'label' => __('Homepage layout', 'jl-wp-theme-dark'),
+        'description' => __('Compact uses a smaller headline and puts Latest Notes just below the introduction.', 'jl-wp-theme-dark'),
+        'choices' => jl_theme_home_layouts(),
+    ]);
+
+    $fields = [
+        'title' => [
+            'label' => __('%s title', 'jl-wp-theme-dark'),
+            'type' => 'text',
+            'sanitize' => 'sanitize_text_field',
+        ],
+        'description' => [
+            'label' => __('%s description', 'jl-wp-theme-dark'),
+            'type' => 'textarea',
+            'sanitize' => 'sanitize_textarea_field',
+        ],
+        'url' => [
+            'label' => __('%s destination URL', 'jl-wp-theme-dark'),
+            'type' => 'text',
+            'sanitize' => function ($value) {
+                return esc_url_raw($value, ['http', 'https']);
+            },
+        ],
+    ];
+    foreach (jl_theme_topic_cards() as $card_key => $card) {
+        foreach ($fields as $field_key => $field) {
+            $id = 'jl_topic_' . $card_key . '_' . $field_key;
+            $manager->add_setting($id, [
+                'default' => $card[$field_key] ?? '',
+                'sanitize_callback' => $field['sanitize'],
+            ]);
+            $manager->add_control($id, [
+                'section' => 'jl_homepage',
+                'type' => $field['type'],
+                'label' => sprintf($field['label'], $card['title']),
+                'description' => $field_key === 'url' ? __('Leave blank to display the card without a link.', 'jl-wp-theme-dark') : '',
+            ]);
+        }
+    }
+}
+add_action('customize_register', 'jl_theme_register_homepage_controls');
 
 function jl_theme_copy_fields() {
     return [
